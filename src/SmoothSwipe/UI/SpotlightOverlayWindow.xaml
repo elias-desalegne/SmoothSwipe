@@ -1,0 +1,15 @@
+<Window x:Class="SmoothSwipe.UI.SpotlightOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SmoothSwipe Spotlight"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Focusable="False"
+        IsHitTestVisible="False"
+        ResizeMode="NoResize"
+        Opacity="0">
+    <Border x:Name="DimLayer" Background="#000000"/>
+</Window>

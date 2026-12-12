@@ -1,0 +1,53 @@
+<Window x:Class="SmoothSwipe.UI.ShelfEdgeTabWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SmoothSwipe Shelf Tab"
+        Width="44" Height="116"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="#01000000"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Focusable="False"
+        ResizeMode="NoResize"
+        Cursor="Hand"
+        MouseEnter="Window_MouseEnter"
+        MouseLeave="Window_MouseLeave"
+        MouseLeftButtonUp="Window_MouseLeftButtonUp"
+        MouseRightButtonUp="Window_MouseRightButtonUp"
+        PreviewTouchUp="Window_PreviewTouchUp">
+    <Border x:Name="TabPill"
+            Width="24"
+            HorizontalAlignment="Left"
+            Background="#E61A1E28"
+            BorderBrush="#664CC2FF"
+            BorderThickness="1"
+            CornerRadius="0,10,10,0"
+            Padding="3,10"
+            Opacity="0.88">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Border x:Name="AccentBar"
+                    Grid.Row="0" Grid.RowSpan="3"
+                    Width="3" Height="42"
+                    CornerRadius="1.5"
+                    Background="#4CC2FF"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"/>
+            <TextBlock x:Name="ChevronIcon"
+                       Grid.Row="1"
+                       Text="&#xE76C;"
+                       FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                       FontSize="10"
+                       Foreground="#E8F4FF"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Margin="4,0,0,0"/>
+        </Grid>
+    </Border>
+</Window>

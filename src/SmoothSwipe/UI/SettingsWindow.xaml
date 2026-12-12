@@ -1,0 +1,778 @@
+<Window x:Class="SmoothSwipe.UI.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SmoothSwipe"
+        Icon="pack://application:,,,/SmoothSwipe;component/Assets/SmoothSwipe.ico"
+        Width="1000" Height="700"
+        MinWidth="860" MinHeight="580"
+        WindowStartupLocation="CenterScreen"
+        Background="Transparent"
+        Foreground="{StaticResource TextPrimaryBrush}"
+        FontFamily="Segoe UI Variable Text, Segoe UI">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="236"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Navigation Pane (Transparent over Windows 11 Mica) -->
+        <Border Grid.Column="0" Background="Transparent" Padding="14,18,10,16">
+            <DockPanel LastChildFill="False">
+                <!-- App Title & Status -->
+                <StackPanel DockPanel.Dock="Top" Margin="6,0,4,16">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,14">
+                        <TextBlock Text="&#xE8AB;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                   FontSize="19" Foreground="{StaticResource AccentBrush}"
+                                   VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <StackPanel>
+                            <TextBlock Text="SmoothSwipe" FontSize="15" FontWeight="SemiBold"
+                                       FontFamily="Segoe UI Variable Display, Segoe UI"
+                                       Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock Text="Touchpad &amp; Touchscreen Engine" FontSize="11"
+                                       Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Border CornerRadius="{StaticResource RadiusControl}" Padding="10,8"
+                            Background="{StaticResource BgCardBrush}"
+                            BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="{StaticResource SuccessBrush}" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="StatusLabel" Grid.Column="1" Text="Active" FontSize="12.5"
+                                       Margin="8,0,0,0" VerticalAlignment="Center"/>
+                            <Button x:Name="QuickPauseBtn" Grid.Column="2" Content="Pause" FontSize="11.5"
+                                    MinHeight="28" Padding="10,3" Style="{StaticResource SubtleButton}"
+                                    Command="{Binding TogglePauseCommand}"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+
+                <!-- Navigation Items -->
+                <StackPanel DockPanel.Dock="Top">
+                    <RadioButton x:Name="NavGestures" Style="{StaticResource NavItemStyle}" IsChecked="True" Checked="Nav_Checked">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE8AB;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Touchpad gestures"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="NavTouchscreen" Style="{StaticResource NavItemStyle}" Checked="Nav_Checked">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE815;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Touchscreen"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="NavOverlays" Style="{StaticResource NavItemStyle}" Checked="Nav_Checked">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE790;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Radial &amp; overlays"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="NavBehavior" Style="{StaticResource NavItemStyle}" Checked="Nav_Checked">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE713;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Behavior &amp; shortcuts"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="NavProfiles" Style="{StaticResource NavItemStyle}" Checked="Nav_Checked">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE74C;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="App profiles"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="NavDiagnostics" Style="{StaticResource NavItemStyle}" Checked="Nav_Checked">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE9D9;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="System &amp; visualizer"/>
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+
+                <!-- Bottom Hardware Status -->
+                <StackPanel DockPanel.Dock="Bottom" Margin="6,0,4,0">
+                    <TextBlock Text="{Binding HardwareStatus}"
+                               FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Main Content Area -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- PAGE 1: TOUCHPAD GESTURES -->
+            <Grid x:Name="PageGestures" Grid.Row="0" Margin="24,20,28,8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0">
+                    <TextBlock Text="Touchpad gestures" FontSize="24" FontWeight="SemiBold" FontFamily="Segoe UI Variable Display, Segoe UI"/>
+                    <TextBlock Text="Map multi-finger Precision Touchpad gestures and optional Windows shortcut fallbacks."
+                               FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,14"/>
+                </StackPanel>
+
+                <!-- Search & Category Filter Bar -->
+                <DockPanel Grid.Row="1" Margin="0,0,0,12">
+                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                        <Button Content="All" Style="{StaticResource SubtleButton}" Padding="11,5" Margin="0,0,6,0"
+                                Command="{Binding SetCategoryCommand}" CommandParameter="All"/>
+                        <Button Content="Swipes" Style="{StaticResource SubtleButton}" Padding="11,5" Margin="0,0,6,0"
+                                Command="{Binding SetCategoryCommand}" CommandParameter="Swipes"/>
+                        <Button Content="Taps &amp; Holds" Style="{StaticResource SubtleButton}" Padding="11,5" Margin="0,0,6,0"
+                                Command="{Binding SetCategoryCommand}" CommandParameter="TapsAndHolds"/>
+                        <Button Content="TipTaps" Style="{StaticResource SubtleButton}" Padding="11,5" Margin="0,0,6,0"
+                                Command="{Binding SetCategoryCommand}" CommandParameter="TipTaps"/>
+                        <Button Content="Scrub &amp; Edges" Style="{StaticResource SubtleButton}" Padding="11,5"
+                                Command="{Binding SetCategoryCommand}" CommandParameter="ScrubAndEdges"/>
+                    </StackPanel>
+                    <TextBox Style="{StaticResource FluentTextBox}"
+                             Text="{Binding SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="Filter gestures or actions..."
+                             Margin="14,0,0,0"
+                             VerticalAlignment="Center"/>
+                </DockPanel>
+
+                <Grid Grid.Row="2" Margin="16,0,16,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="54"/>
+                        <ColumnDefinition Width="216"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="136"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Enabled" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <TextBlock Grid.Column="1" Text="Gesture" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <TextBlock Grid.Column="2" Text="Action" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="8,0,0,0"/>
+                    <TextBlock Grid.Column="3" Text="Shortcut" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="10,0,0,0"/>
+                </Grid>
+
+                <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" PanningMode="VerticalOnly">
+                    <ItemsControl ItemsSource="{Binding FilteredBindings}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{StaticResource BgCardBrush}" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                        BorderThickness="1" CornerRadius="{StaticResource RadiusCard}" Padding="14,10" Margin="0,0,0,6">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="54"/>
+                                            <ColumnDefinition Width="216"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="136"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding Enabled, Mode=TwoWay}"/>
+
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                                       FontSize="15" Foreground="{StaticResource AccentBrush}"
+                                                       VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding TriggerLabel}" FontSize="13"/>
+                                                <TextBlock Text="{Binding TriggerHint}" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="2" Margin="8,0" VerticalAlignment="Center">
+                                            <ComboBox ItemsSource="{Binding AvailableActions}"
+                                                      DisplayMemberPath="DisplayName"
+                                                      SelectedValuePath="Value"
+                                                      SelectedValue="{Binding Action, Mode=TwoWay}"
+                                                      ToolTip="{Binding ActionDescription}"
+                                                      VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding ActionDescription}"
+                                                       FontSize="11.5"
+                                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                                       Margin="2,4,0,0"
+                                                       TextWrapping="Wrap"/>
+                                        </StackPanel>
+
+                                        <TextBox Grid.Column="3" Margin="10,0,0,0"
+                                                 Style="{StaticResource FluentTextBox}"
+                                                 Text="{Binding Hotkey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                 ToolTip="Optional global shortcut (e.g. Ctrl+[, Ctrl+Alt+T)"
+                                                 VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- PAGE 2: TOUCHSCREEN ENGINE -->
+            <ScrollViewer x:Name="PageTouchscreen" Grid.Row="0" VerticalScrollBarVisibility="Auto" PanningMode="VerticalOnly"
+                          Padding="24,20,28,20" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="Touchscreen gestures" FontSize="24" FontWeight="SemiBold" FontFamily="Segoe UI Variable Display, Segoe UI"/>
+                    <TextBlock Text="Seamless Predictive Edge Back/Forward, pinch-immune 2-finger swipes, and touch Radial Wheel right on your laptop display."
+                               FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,18" TextWrapping="Wrap"/>
+
+                    <!-- Touchscreen Engine Controls -->
+                    <Border Style="{StaticResource FluentCard}">
+                        <StackPanel>
+                            <TextBlock Text="Predictive Edge Navigation &amp; Smart Guards" FontSize="14.5" FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+                            <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding EnableTouchscreenGestures, Mode=TwoWay}"
+                                      Content="Enable native Touchscreen Gesture Engine (Raw HID)" Margin="0,0,0,8"/>
+                            <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding ShowPredictiveEdgeIndicator, Mode=TwoWay}"
+                                      Content="Show animated Predictive Edge capsule when pulling inward from screen margins" Margin="0,0,0,8"/>
+                            <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding SmartBrowserEdgeGuard, Mode=TwoWay}"
+                                      Content="Smart Browser Guard (yield to Chrome/Edge native overscroll on deep drags so Back never fires twice)" Margin="0,0,0,8"/>
+                            <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding EnableTouchscreenNotificationFlick, Mode=TwoWay}"
+                                      Content="Flick right with 1 finger over a Windows notification toast to dismiss it" Margin="0,0,0,14"/>
+
+                            <!-- Explained Choice List (Classic vs Ergonomic Both-Edges-Back) -->
+                            <TextBlock Text="Screen-margin pull mode" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8"/>
+
+                            <Border Background="{StaticResource BgCardSecondaryBrush}" BorderBrush="{StaticResource BorderControlBrush}"
+                                    BorderThickness="1" CornerRadius="{StaticResource RadiusControl}" Padding="12,10" Margin="0,0,0,8">
+                                <RadioButton GroupName="EdgeModeGroup" IsChecked="{Binding IsClassicEdgeMode, Mode=TwoWay}" Foreground="{StaticResource TextPrimaryBrush}" Cursor="Hand">
+                                    <StackPanel Margin="6,0,0,0">
+                                        <TextBlock Text="Classic Directional (Left Margin = Back, Right Margin = Forward)" FontSize="13"/>
+                                        <TextBlock Text="Pull inward from the left screen margin to go Back, and from the right screen margin to go Forward."
+                                                   FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </RadioButton>
+                            </Border>
+
+                            <Border Background="{StaticResource BgCardSecondaryBrush}" BorderBrush="{StaticResource BorderControlBrush}"
+                                    BorderThickness="1" CornerRadius="{StaticResource RadiusControl}" Padding="12,10" Margin="0,0,0,14">
+                                <RadioButton GroupName="EdgeModeGroup" IsChecked="{Binding IsErgonomicEdgeMode, Mode=TwoWay}" Foreground="{StaticResource TextPrimaryBrush}" Cursor="Hand">
+                                    <StackPanel Margin="6,0,0,0">
+                                        <TextBlock Text="Ergonomic One-Handed (Both Left &amp; Right Margins = Back)" FontSize="13"/>
+                                        <TextBlock Text="Pull inward from either screen edge to go Back effortlessly without reaching across a wide laptop display (2-finger swipe left still goes Forward)."
+                                                   FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </RadioButton>
+                            </Border>
+
+                            <DockPanel Margin="0,0,0,12">
+                                <TextBlock Text="Edge pull arming distance" VerticalAlignment="Center" Width="210"/>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding TouchscreenEdgePullPercent, StringFormat={}{0}%}" Width="52" TextAlignment="Right"
+                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                                <Slider Minimum="4" Maximum="12" TickFrequency="1" IsSnapToTickEnabled="True"
+                                        Value="{Binding TouchscreenEdgePullPercent, Mode=TwoWay}" VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <DockPanel>
+                                <TextBlock Text="2/3-finger screen swipe distance" VerticalAlignment="Center" Width="210"/>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding TouchscreenSwipePercent, StringFormat={}{0}%}" Width="52" TextAlignment="Right"
+                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                                <Slider Minimum="4" Maximum="15" TickFrequency="1" IsSnapToTickEnabled="True"
+                                        Value="{Binding TouchscreenSwipePercent, Mode=TwoWay}" VerticalAlignment="Center"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Touchscreen Gesture Bindings -->
+                    <TextBlock Text="Touchscreen gesture mappings" FontSize="15" FontWeight="SemiBold" Margin="2,8,0,10"/>
+
+                    <ItemsControl ItemsSource="{Binding TouchscreenRows}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{StaticResource BgCardBrush}" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                        BorderThickness="1" CornerRadius="{StaticResource RadiusCard}" Padding="14,10" Margin="0,0,0,6">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="54"/>
+                                            <ColumnDefinition Width="250"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding Enabled, Mode=TwoWay}"/>
+
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                                       FontSize="15" Foreground="{StaticResource AccentBrush}"
+                                                       VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding TriggerLabel}" FontSize="13"/>
+                                                <TextBlock Text="{Binding TriggerHint}" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="2" Margin="12,0,0,0" VerticalAlignment="Center">
+                                            <ComboBox ItemsSource="{Binding AvailableActions}"
+                                                      DisplayMemberPath="DisplayName"
+                                                      SelectedValuePath="Value"
+                                                      SelectedValue="{Binding Action, Mode=TwoWay}"
+                                                      ToolTip="{Binding ActionDescription}"
+                                                      VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding ActionDescription}"
+                                                       FontSize="11.5"
+                                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                                       Margin="2,4,0,0"
+                                                       TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- PAGE 3: RADIAL & OVERLAYS -->
+            <ScrollViewer x:Name="PageOverlays" Grid.Row="0" VerticalScrollBarVisibility="Auto" PanningMode="VerticalOnly"
+                          Padding="24,20,28,20" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="Radial wheel &amp; overlays" FontSize="24" FontWeight="SemiBold" FontFamily="Segoe UI Variable Display, Segoe UI"/>
+                    <TextBlock Text="Customize the 8-slice Radial Action Wheel, Focus Spotlight, Water Ripple haptics, and OSD pill."
+                               FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,18"/>
+
+                    <Border Style="{StaticResource FluentCard}">
+                        <StackPanel>
+                            <TextBlock Text="Radial Action Wheel (8 directions)" FontSize="14.5" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                            <ItemsControl ItemsSource="{Binding RadialSlices}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="2"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <DockPanel Margin="0,0,14,10">
+                                            <TextBlock Text="{Binding DirectionLabel}" Width="96" FontSize="12.5"
+                                                       Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                            <ComboBox ItemsSource="{Binding AvailableActions}"
+                                                      DisplayMemberPath="DisplayName"
+                                                      SelectedValuePath="Value"
+                                                      SelectedValue="{Binding Action, Mode=TwoWay}"
+                                                      VerticalAlignment="Center"/>
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource FluentCard}">
+                        <StackPanel>
+                            <TextBlock Text="Visual Feedback &amp; Spotlight" FontSize="14.5" FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+                            <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding ShowOsdNotifications, Mode=TwoWay}"
+                                      Content="Show Fluent OSD pill notifications on discrete action triggers" Margin="0,0,0,8"/>
+                            <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding EnableVisualHaptics, Mode=TwoWay}"
+                                      Content="Water-droplet visual haptic ripple on major touchpad &amp; touchscreen gestures" Margin="0,0,0,12"/>
+
+                            <DockPanel Margin="0,0,0,12">
+                                <TextBlock Text="Radial Wheel hold duration" VerticalAlignment="Center" Width="190"/>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding RadialHoldDurationMs, StringFormat={}{0} ms}" Width="60" TextAlignment="Right"
+                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                                <Slider Minimum="200" Maximum="600" TickFrequency="25" IsSnapToTickEnabled="True"
+                                        Value="{Binding RadialHoldDurationMs, Mode=TwoWay}" VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <DockPanel>
+                                <TextBlock Text="Focus Spotlight dim intensity" VerticalAlignment="Center" Width="190"/>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding FocusSpotlightDimPercent, StringFormat={}{0}%}" Width="60" TextAlignment="Right"
+                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                                <Slider Minimum="20" Maximum="85" TickFrequency="5" IsSnapToTickEnabled="True"
+                                        Value="{Binding FocusSpotlightDimPercent, Mode=TwoWay}" VerticalAlignment="Center"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Window Animations Card -->
+                    <Border Style="{StaticResource FluentCard}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,4">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
+                                            IsEnabled="{Binding EnablePremiumWindowAnimations}">
+                                    <Button Content="Preview minimize" Style="{StaticResource SubtleButton}"
+                                            Padding="10,4" Margin="0,0,8,0" Click="PreviewMinimizeBtn_Click"/>
+                                    <Button Content="Preview maximize" Style="{StaticResource SubtleButton}"
+                                            Padding="10,4" Click="PreviewMaximizeBtn_Click"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="Window Animations" FontSize="14.5" FontWeight="SemiBold"/>
+                                    <TextBlock Text="120Hz+ hardware-composited DWM transitions locked to your monitor's refresh rate."
+                                               FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,10"/>
+                                </StackPanel>
+                            </DockPanel>
+
+                            <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding EnablePremiumWindowAnimations, Mode=TwoWay}"
+                                      Content="Enable custom GPU window animations for minimize, restore, and maximize" Margin="0,0,0,12"/>
+
+                            <DockPanel Margin="0,0,0,10" IsEnabled="{Binding EnablePremiumWindowAnimations}">
+                                <TextBlock Text="Minimize &amp; restore style" VerticalAlignment="Center" Width="190"/>
+                                <ComboBox ItemsSource="{Binding AvailableMinimizeStyles}"
+                                          DisplayMemberPath="Value"
+                                          SelectedValuePath="Key"
+                                          SelectedValue="{Binding WindowMinimizeStyle, Mode=TwoWay}"
+                                          VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <DockPanel Margin="0,0,0,10" IsEnabled="{Binding EnablePremiumWindowAnimations}">
+                                <TextBlock Text="Maximize &amp; unmaximize style" VerticalAlignment="Center" Width="190"/>
+                                <ComboBox ItemsSource="{Binding AvailableMaximizeStyles}"
+                                          DisplayMemberPath="Value"
+                                          SelectedValuePath="Key"
+                                          SelectedValue="{Binding WindowMaximizeStyle, Mode=TwoWay}"
+                                          VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <DockPanel Margin="0,0,0,12" IsEnabled="{Binding EnablePremiumWindowAnimations}">
+                                <TextBlock Text="Motion physics curve" VerticalAlignment="Center" Width="190"/>
+                                <ComboBox ItemsSource="{Binding AvailableAnimationCurves}"
+                                          DisplayMemberPath="Value"
+                                          SelectedValuePath="Key"
+                                          SelectedValue="{Binding WindowAnimationCurve, Mode=TwoWay}"
+                                          VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <DockPanel Margin="0,0,0,12" IsEnabled="{Binding EnablePremiumWindowAnimations}">
+                                <TextBlock Text="Animation duration scale" VerticalAlignment="Center" Width="190"/>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding WindowAnimationSpeedPercent, StringFormat={}{0}%}" Width="60" TextAlignment="Right"
+                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                                <Slider Minimum="50" Maximum="160" TickFrequency="5" IsSnapToTickEnabled="True"
+                                        Value="{Binding WindowAnimationSpeedPercent, Mode=TwoWay}" VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <DockPanel Margin="0,0,0,12" IsEnabled="{Binding EnablePremiumWindowAnimations}">
+                                <TextBlock Text="Motion depth &amp; travel" VerticalAlignment="Center" Width="190"/>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding WindowAnimationDepthPercent, StringFormat={}{0}%}" Width="60" TextAlignment="Right"
+                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                                <Slider Minimum="50" Maximum="150" TickFrequency="5" IsSnapToTickEnabled="True"
+                                        Value="{Binding WindowAnimationDepthPercent, Mode=TwoWay}" VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <DockPanel Margin="0,0,0,12" IsEnabled="{Binding EnablePremiumWindowAnimations}">
+                                <TextBlock Text="Motion corner rounding" VerticalAlignment="Center" Width="190"/>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding WindowAnimationCornerRadiusPx, StringFormat={}{0} px}" Width="60" TextAlignment="Right"
+                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                                <Slider Minimum="0" Maximum="24" TickFrequency="2" IsSnapToTickEnabled="True"
+                                        Value="{Binding WindowAnimationCornerRadiusPx, Mode=TwoWay}" VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <CheckBox Style="{StaticResource FluentToggle}" IsEnabled="{Binding EnablePremiumWindowAnimations}"
+                                      IsChecked="{Binding WindowAnimationGlassSheen, Mode=TwoWay}"
+                                      Content="Diagonal studio glass sheen &amp; 1px specular rim during motion" Margin="0,0,0,8"/>
+
+                            <CheckBox Style="{StaticResource FluentToggle}" IsEnabled="{Binding EnablePremiumWindowAnimations}"
+                                      IsChecked="{Binding WindowAnimationShadow, Mode=TwoWay}"
+                                      Content="Soft ambient elevation shadow beneath moving windows" Margin="0,0,0,8"/>
+
+                            <CheckBox Style="{StaticResource FluentToggle}" IsEnabled="{Binding EnablePremiumWindowAnimations}"
+                                      IsChecked="{Binding WindowAnimationBackdropVignette, Mode=TwoWay}"
+                                      Content="Subtle cinema depth vignette behind expanding &amp; restoring windows"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- PAGE 4: BEHAVIOR & SHORTCUTS -->
+            <ScrollViewer x:Name="PageBehavior" Grid.Row="0" VerticalScrollBarVisibility="Auto" PanningMode="VerticalOnly"
+                          Padding="24,20,28,20" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="Behavior &amp; shortcuts" FontSize="24" FontWeight="SemiBold" FontFamily="Segoe UI Variable Display, Segoe UI"/>
+                    <TextBlock Text="Configure Ghost Mode, Precision Touchpad physics, edge/corner rules, and global shortcuts."
+                               FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,18"/>
+
+                    <!-- Ghost Mode Card -->
+                    <Border Style="{StaticResource FluentCard}">
+                        <StackPanel>
+                            <TextBlock Text="Ghost Mode" FontSize="14.5" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                            <DockPanel Margin="0,0,0,12">
+                                <TextBlock Text="Target opacity" VerticalAlignment="Center" Width="180"/>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding GhostModeOpacityPercent, StringFormat={}{0}%}" Width="50" TextAlignment="Right"
+                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                                <Slider Minimum="10" Maximum="90" TickFrequency="1" IsSnapToTickEnabled="True"
+                                        Value="{Binding GhostModeOpacityPercent, Mode=TwoWay}" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding GhostModeSmoothFade, Mode=TwoWay}"
+                                      Content="Smooth fade animation (off by default for instant toggle)" Margin="0,2,0,8"/>
+                            <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding GhostModeClickThrough, Mode=TwoWay}"
+                                      Content="Click-through while ghosted (WS_EX_TRANSPARENT)"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Touchpad Physics Card -->
+                    <Border Style="{StaticResource FluentCard}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,12">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <Button Content="Snappy" Style="{StaticResource SubtleButton}" Padding="11,4" Margin="0,0,6,0"
+                                            Command="{Binding ApplyFeelPresetCommand}" CommandParameter="Snappy"/>
+                                    <Button Content="Balanced" Style="{StaticResource SubtleButton}" Padding="11,4" Margin="0,0,6,0"
+                                            Command="{Binding ApplyFeelPresetCommand}" CommandParameter="Balanced"/>
+                                    <Button Content="Deliberate" Style="{StaticResource SubtleButton}" Padding="11,4"
+                                            Command="{Binding ApplyFeelPresetCommand}" CommandParameter="Deliberate"/>
+                                </StackPanel>
+                                <TextBlock Text="Gesture feel &amp; sensitivity" FontSize="14.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <DockPanel Margin="0,0,0,12">
+                                <TextBlock Text="Touchpad swipe distance" VerticalAlignment="Center" Width="180"/>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding SwipeThresholdPercent, StringFormat={}{0}%}" Width="50" TextAlignment="Right"
+                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                                <Slider Minimum="5" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True"
+                                        Value="{Binding SwipeThresholdPercent, Mode=TwoWay}" VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <DockPanel Margin="0,0,0,12">
+                                <TextBlock Text="Tap max duration" VerticalAlignment="Center" Width="180"/>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding TapMaxDurationMs, StringFormat={}{0} ms}" Width="56" TextAlignment="Right"
+                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                                <Slider Minimum="100" Maximum="350" TickFrequency="10" IsSnapToTickEnabled="True"
+                                        Value="{Binding TapMaxDurationMs, Mode=TwoWay}" VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <DockPanel Margin="0,0,0,12">
+                                <TextBlock Text="Gesture cooldown" VerticalAlignment="Center" Width="180"/>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding GestureCooldownMs, StringFormat={}{0} ms}" Width="56" TextAlignment="Right"
+                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                                <Slider Minimum="100" Maximum="600" TickFrequency="20" IsSnapToTickEnabled="True"
+                                        Value="{Binding GestureCooldownMs, Mode=TwoWay}" VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding EnableContinuousScrubbing, Mode=TwoWay}"
+                                      Content="Continuous scrubbing (4-finger vertical volume / 3-finger opacity)" Margin="0,2,0,10"/>
+
+                            <DockPanel>
+                                <TextBlock Text="Scrub sensitivity" VerticalAlignment="Center" Width="180"/>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding ScrubSensitivity, StringFormat={}{0:F1}x}" Width="50" TextAlignment="Right"
+                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                                <Slider Minimum="0.5" Maximum="2.5" SmallChange="0.1" LargeChange="0.2"
+                                        Value="{Binding ScrubSensitivity, Mode=TwoWay}" VerticalAlignment="Center"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Input Filters -->
+                    <Border Style="{StaticResource FluentCard}">
+                        <StackPanel>
+                            <TextBlock Text="Touchpad input filters" FontSize="14.5" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                            <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding EnableRestingThumbFilter, Mode=TwoWay}"
+                                      Content="Ignore stationary resting thumb at bottom edge (prevents 2-finger scroll misfires)" Margin="0,0,0,8"/>
+                            <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding EnableEdgeSliders, Mode=TwoWay}"
+                                      Content="Top-edge brightness slider (1-finger horizontal slide along top touchpad edge)" Margin="0,0,0,8"/>
+                            <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding EnableCornerTaps, Mode=TwoWay}"
+                                      Content="Corner tap zones (Top-Left / Top-Right 1-finger quick tap)"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Global Shortcuts -->
+                    <Border Style="{StaticResource FluentCard}">
+                        <StackPanel>
+                            <TextBlock Text="Global shortcuts" FontSize="14.5" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                            <DockPanel Margin="0,0,0,12">
+                                <TextBox DockPanel.Dock="Right" Width="156" Style="{StaticResource FluentTextBox}"
+                                         Text="{Binding RadialWheelHotkey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Radial Action Wheel" FontSize="13.5"/>
+                                    <TextBlock Text="Summon the 8-slice Pro Radial Wheel at the cursor." FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <DockPanel Margin="0,0,0,12">
+                                <TextBox DockPanel.Dock="Right" Width="156" Style="{StaticResource FluentTextBox}"
+                                         Text="{Binding PinToTopHotkey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Always on top" FontSize="13.5"/>
+                                    <TextBlock Text="Toggle native Always on Top for the active window." FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <DockPanel>
+                                <TextBox DockPanel.Dock="Right" Width="156" Style="{StaticResource FluentTextBox}"
+                                         Text="{Binding MasterPauseHotkey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Master pause" FontSize="13.5"/>
+                                    <TextBlock Text="Always active even while paused; releases all other shortcuts while paused." FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- System Integration -->
+                    <Border Style="{StaticResource FluentCard}">
+                        <StackPanel>
+                            <TextBlock Text="System integration" FontSize="14.5" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                            <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding EnableNativeTouchpad, Mode=TwoWay}"
+                                      Content="Enable native Precision Touchpad Raw HID listener (120Hz+)" Margin="0,0,0,8"/>
+                            <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding EnableGlobalHotkeys, Mode=TwoWay}"
+                                      Content="Enable global keyboard shortcut fallbacks" Margin="0,0,0,8"/>
+                            <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding AutoPauseInFullscreenGames, Mode=TwoWay}"
+                                      Content="Auto-pause in fullscreen games &amp; borderless 3D apps" Margin="0,0,0,8"/>
+                            <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding PairSplitScreenWindows, Mode=TwoWay}"
+                                      Content="Treat paired split-screen apps as one (minimize, restore, ghost, pin, shelf, spotlight, throw)" Margin="0,0,0,8"/>
+                            <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding PlaySubtleSoundOnEmptyRestore, Mode=TwoWay}"
+                                      Content="Play subtle sound when restore stack is empty" Margin="0,0,0,8"/>
+                            <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding StartWithWindows, Mode=TwoWay}"
+                                      Content="Start SmoothSwipe minimized with Windows"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- PAGE 5: APP PROFILES -->
+            <ScrollViewer x:Name="PageProfiles" Grid.Row="0" VerticalScrollBarVisibility="Auto" PanningMode="VerticalOnly"
+                          Padding="24,20,28,20" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="App profiles" FontSize="24" FontWeight="SemiBold" FontFamily="Segoe UI Variable Display, Segoe UI"/>
+                    <TextBlock Text="Disable gestures or customize per-app overrides when specific applications are focused."
+                               FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,18"/>
+
+                    <Border Style="{StaticResource FluentCard}">
+                        <StackPanel>
+                            <TextBlock Text="Add application profile" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="170"/>
+                                    <ColumnDefinition Width="160"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <ComboBox Grid.Column="0" ItemsSource="{Binding RunningProcesses}"
+                                          SelectedItem="{Binding NewProfileProcess, Mode=TwoWay}"
+                                          ToolTip="Pick a currently running app" Margin="0,0,8,0"/>
+                                <TextBox Grid.Column="1" Style="{StaticResource FluentTextBox}"
+                                         Text="{Binding NewProfileProcess, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         ToolTip="Process name (e.g. Code, chrome, valorant)" Margin="0,0,8,0"/>
+                                <TextBox Grid.Column="2" Style="{StaticResource FluentTextBox}"
+                                         Text="{Binding NewProfileName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         ToolTip="Friendly display name (optional)" Margin="0,0,8,0"/>
+                                <Button Grid.Column="3" Content="Add profile" Style="{StaticResource AccentButton}"
+                                        Command="{Binding AddProfileCommand}"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <ItemsControl ItemsSource="{Binding Profiles}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource FluentCard}">
+                                    <StackPanel>
+                                        <DockPanel Margin="0,0,0,10">
+                                            <Button DockPanel.Dock="Right" Content="Remove" Style="{StaticResource DangerButton}"
+                                                    Command="{Binding DataContext.RemoveProfileCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                    CommandParameter="{Binding}"/>
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding DisplayName}" FontSize="14.5" FontWeight="SemiBold"/>
+                                                <TextBlock Text="{Binding ProcessName, StringFormat={}  ({0}.exe)}"
+                                                           FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </DockPanel>
+
+                                        <CheckBox Style="{StaticResource FluentToggle}" IsChecked="{Binding DisableAllGestures, Mode=TwoWay}"
+                                                  Content="Disable all SmoothSwipe gestures in this app" Margin="0,0,0,10"/>
+
+                                        <ItemsControl ItemsSource="{Binding Overrides}" Margin="0,0,0,8">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Margin="0,0,0,6">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="200"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Text="{Binding TriggerLabel}" FontSize="12.5" VerticalAlignment="Center"/>
+                                                        <ComboBox Grid.Column="1" ItemsSource="{Binding AvailableActions}"
+                                                                  DisplayMemberPath="DisplayName" SelectedValuePath="Value"
+                                                                  SelectedValue="{Binding Action, Mode=TwoWay}" Margin="8,0"/>
+                                                        <Button Grid.Column="2" Content="Remove" Style="{StaticResource DangerButton}"
+                                                                Command="{Binding DataContext.RemoveOverrideCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                CommandParameter="{Binding}"/>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="200"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <ComboBox Grid.Column="0" ItemsSource="{Binding AvailableTriggers}"
+                                                      DisplayMemberPath="DisplayName" SelectedValuePath="Value"
+                                                      SelectedValue="{Binding NewOverrideTrigger, Mode=TwoWay}"/>
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding AvailableActions}"
+                                                      DisplayMemberPath="DisplayName" SelectedValuePath="Value"
+                                                      SelectedValue="{Binding NewOverrideAction, Mode=TwoWay}" Margin="8,0"/>
+                                            <Button Grid.Column="2" Content="Add override" Style="{StaticResource SubtleButton}"
+                                                    Command="{Binding DataContext.AddOverrideCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                    CommandParameter="{Binding}"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- PAGE 6: SYSTEM & VISUALIZER -->
+            <ScrollViewer x:Name="PageDiagnostics" Grid.Row="0" VerticalScrollBarVisibility="Auto" PanningMode="VerticalOnly"
+                          Padding="24,20,28,20" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="System &amp; visualizer" FontSize="24" FontWeight="SemiBold" FontFamily="Segoe UI Variable Display, Segoe UI"/>
+                    <TextBlock Text="Live Precision Touchpad (cyan) &amp; Touchscreen (green) contact visualizer, registry status, and telemetry."
+                               FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,18"/>
+
+                    <Border Style="{StaticResource FluentCard}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <Button DockPanel.Dock="Right" Content="Refresh" Style="{StaticResource SubtleButton}"
+                                        Command="{Binding RefreshSystemCommand}"/>
+                                <TextBlock Text="Hardware &amp; Windows status" FontSize="14.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <TextBlock Text="{Binding WindowsTouchpadSummary}" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                            <TextBlock Text="{Binding LastActivity, StringFormat=Last action: {0}}" FontSize="12.5" Foreground="{StaticResource AccentBrush}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource FluentCard}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,10">
+                                <TextBlock DockPanel.Dock="Right" Text="Cyan = Touchpad  •  Green = Touchscreen" FontSize="11.5"
+                                           Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                <TextBlock Text="Live Dual-Digitizer Visualizer" FontSize="14.5" FontWeight="SemiBold"/>
+                            </DockPanel>
+                            <Border Background="{StaticResource BgInputBrush}" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                    BorderThickness="1" CornerRadius="{StaticResource RadiusControl}" Height="200">
+                                <Canvas x:Name="TouchpadVisualizerCanvas" ClipToBounds="True"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource FluentCard}">
+                        <StackPanel>
+                            <TextBlock Text="Live gesture diagnostics" FontSize="14.5" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                            <ListBox ItemsSource="{Binding DiagnosticLines}" Height="160"
+                                     ScrollViewer.PanningMode="VerticalOnly"
+                                     Background="{StaticResource BgInputBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1"
+                                     Foreground="{StaticResource TextSecondaryBrush}" FontFamily="Consolas" FontSize="11.5"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Persistent Action Footer -->
+            <Border Grid.Row="1" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,1,0,0"
+                    Padding="24,12,28,14" Background="{StaticResource BgCardSecondaryBrush}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Left" Text="{Binding SaveStatusMessage}" FontSize="12.5"
+                               Foreground="{StaticResource SuccessBrush}" VerticalAlignment="Center"/>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Test OSD" Style="{StaticResource SubtleButton}" Margin="0,0,8,0" Click="TestOsdBtn_Click"/>
+                        <Button Content="Reset defaults" Style="{StaticResource SubtleButton}" Margin="0,0,8,0"
+                                Command="{Binding ResetDefaultsCommand}"/>
+                        <Button Content="Save &amp; Apply" Style="{StaticResource AccentButton}"
+                                Command="{Binding SaveCommand}"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,78 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- Raw Colour Tokens (Hue-consistent OKLCH-calibrated Cyan Accent + Neutral Dark Surfaces) -->
+    <Color x:Key="BgBaseColor">#202020</Color>
+    <Color x:Key="BgSurfaceColor">#00000000</Color>
+    <Color x:Key="BgCardColor">#0DFFFFFF</Color>
+    <Color x:Key="BgCardSecondaryColor">#08FFFFFF</Color>
+    <Color x:Key="BgControlColor">#0FFFFFFF</Color>
+    <Color x:Key="BgInputColor">#0AFFFFFF</Color>
+    <Color x:Key="BgDropdownColor">#282A30</Color>
+    <Color x:Key="BgDropdownHoverColor">#353842</Color>
+    <Color x:Key="BgHoverColor">#18FFFFFF</Color>
+    <Color x:Key="BgNavSelectedColor">#14FFFFFF</Color>
+    <Color x:Key="BgDangerSubtleColor">#1AFF99A4</Color>
+    <Color x:Key="BgDangerHoverColor">#2EFF99A4</Color>
+
+    <Color x:Key="BorderSubtleColor">#16FFFFFF</Color>
+    <Color x:Key="BorderControlColor">#22FFFFFF</Color>
+    <Color x:Key="BorderDropdownColor">#3D414D</Color>
+    <Color x:Key="BorderDangerColor">#4DFF99A4</Color>
+
+    <Color x:Key="AccentColor">#60CDFF</Color>
+    <Color x:Key="AccentHoverColor">#7CE0FF</Color>
+    <Color x:Key="AccentMutedColor">#2660CDFF</Color>
+    <Color x:Key="InkOnAccentColor">#081018</Color>
+
+    <Color x:Key="TextPrimaryColor">#F5F7FA</Color>
+    <Color x:Key="TextSecondaryColor">#A2AAB8</Color>
+    <Color x:Key="TrackOffBorderColor">#8A92A0</Color>
+    <Color x:Key="ThumbOffColor">#D0D6E0</Color>
+
+    <!-- State Colours (Distinct from Action Accent Cyan) -->
+    <Color x:Key="DangerColor">#FF99A4</Color>
+    <Color x:Key="SuccessColor">#6CCB5F</Color>
+    <Color x:Key="WarningColor">#FCE100</Color>
+
+    <!-- Semantic Brushes -->
+    <SolidColorBrush x:Key="BgBaseBrush" Color="{StaticResource BgBaseColor}"/>
+    <SolidColorBrush x:Key="BgSurfaceBrush" Color="{StaticResource BgSurfaceColor}"/>
+    <SolidColorBrush x:Key="BgCardBrush" Color="{StaticResource BgCardColor}"/>
+    <SolidColorBrush x:Key="BgCardSecondaryBrush" Color="{StaticResource BgCardSecondaryColor}"/>
+    <SolidColorBrush x:Key="BgControlBrush" Color="{StaticResource BgControlColor}"/>
+    <SolidColorBrush x:Key="BgInputBrush" Color="{StaticResource BgInputColor}"/>
+    <SolidColorBrush x:Key="BgDropdownBrush" Color="{StaticResource BgDropdownColor}"/>
+    <SolidColorBrush x:Key="BgDropdownHoverBrush" Color="{StaticResource BgDropdownHoverColor}"/>
+    <SolidColorBrush x:Key="BgHoverBrush" Color="{StaticResource BgHoverColor}"/>
+    <SolidColorBrush x:Key="BgNavSelectedBrush" Color="{StaticResource BgNavSelectedColor}"/>
+    <SolidColorBrush x:Key="BgDangerSubtleBrush" Color="{StaticResource BgDangerSubtleColor}"/>
+    <SolidColorBrush x:Key="BgDangerHoverBrush" Color="{StaticResource BgDangerHoverColor}"/>
+
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="{StaticResource BorderSubtleColor}"/>
+    <SolidColorBrush x:Key="BorderControlBrush" Color="{StaticResource BorderControlColor}"/>
+    <SolidColorBrush x:Key="BorderDropdownBrush" Color="{StaticResource BorderDropdownColor}"/>
+    <SolidColorBrush x:Key="BorderDangerBrush" Color="{StaticResource BorderDangerColor}"/>
+
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}"/>
+    <SolidColorBrush x:Key="AccentMutedBrush" Color="{StaticResource AccentMutedColor}"/>
+    <SolidColorBrush x:Key="InkOnAccentBrush" Color="{StaticResource InkOnAccentColor}"/>
+
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
+    <SolidColorBrush x:Key="TrackOffBorderBrush" Color="{StaticResource TrackOffBorderColor}"/>
+    <SolidColorBrush x:Key="ThumbOffBrush" Color="{StaticResource ThumbOffColor}"/>
+
+    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+
+    <!-- Geometry &amp; Spacing Scale Tokens -->
+    <CornerRadius x:Key="RadiusControl">8</CornerRadius>
+    <CornerRadius x:Key="RadiusCard">10</CornerRadius>
+    <CornerRadius x:Key="RadiusPill">999</CornerRadius>
+    <sys:Double x:Key="ControlMinHeight">36</sys:Double>
+
+</ResourceDictionary>

@@ -1,0 +1,13 @@
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.pdb
+*.log
+
+# Build & temporary artifacts
+dist/*.old
+dist/*.pdb
+!dist/SmoothSwipe.exe
